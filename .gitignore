@@ -1,0 +1,29 @@
+@'
+# Python
+venv/
+__pycache__/
+*.pyc
+.pytest_cache/
+
+# Environment files and secrets
+.env
+.env.*
+!.env.example
+
+# Next.js
+node_modules/
+.next/
+out/
+
+# Generated benchmark data
+data/images/*
+data/scenes/*
+data/masks/*
+data/tasks/*
+data/counterfactuals/*
+data/reports/*
+
+# Keep curated demo samples
+!data/samples/
+!data/samples/**
+'@ | Set-Content -Path ".gitignore"
