@@ -1,4 +1,4 @@
-
+from app.api.routes.scenes import router as scenes_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
@@ -11,6 +11,7 @@ app = FastAPI(
     description="Synthetic visual benchmark platform for warehouse scenes",
     version="1.0.0"
 )
+app.include_router(scenes_router)
 
 # Allow our Next.js frontend to access the backend
 app.add_middleware(

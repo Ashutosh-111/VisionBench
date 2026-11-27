@@ -1,0 +1,11 @@
+# Generated data - keep local for now
+data/images/
+data/scenes/
+data/masks/
+data/tasks/
+data/counterfactuals/
+data/reports/
+
+# Local databases
+*.db
+*.sqlite3
