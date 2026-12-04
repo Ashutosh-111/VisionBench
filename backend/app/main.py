@@ -2,8 +2,10 @@ from app.api.routes.scenes import router as scenes_router
 from fastapi import FastAPI
 from fastapi.middleware.cors import CORSMiddleware
 from sqlalchemy import text
-
+from app.api.routes.questions import router as questions_router
 from app.core.database import engine
+
+
 
 # Create FastAPI application
 app = FastAPI(
@@ -12,6 +14,7 @@ app = FastAPI(
     version="1.0.0"
 )
 app.include_router(scenes_router)
+app.include_router(questions_router)
 
 # Allow our Next.js frontend to access the backend
 app.add_middleware(
