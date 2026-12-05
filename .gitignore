@@ -15,7 +15,7 @@ node_modules/
 .next/
 out/
 
-# Generated benchmark data
+# Generated benchmark data (root)
 data/images/*
 data/scenes/*
 data/masks/*
@@ -23,7 +23,16 @@ data/tasks/*
 data/counterfactuals/*
 data/reports/*
 
+# Generated benchmark data (backend)
+backend/data/images/*
+backend/data/scenes/*
+backend/data/masks/*
+backend/data/tasks/*
+backend/data/counterfactuals/*
+backend/data/reports/*
+backend/data/results/*
+
 # Keep curated demo samples
 !data/samples/
 !data/samples/**
-'@ | Set-Content -Path ".gitignore"
+'@ | Set-Content -Path ".gitignore" -Encoding utf8
