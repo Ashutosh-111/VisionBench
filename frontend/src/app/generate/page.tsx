@@ -26,7 +26,25 @@ export default function GeneratePage() {
   }
 
   useEffect(() => {
-    loadScenes();
+    let cancelled = false;
+
+    async function fetchScenes() {
+      try {
+        const result = await getScenes();
+
+        if (!cancelled) {
+          setScenes(result);
+        }
+      } catch (err) {
+        console.error("Unable to load scenes:", err);
+      }
+    }
+
+    void fetchScenes();
+
+    return () => {
+      cancelled = true;
+    };
   }, []);
 
   async function handleGenerate() {
@@ -60,7 +78,7 @@ export default function GeneratePage() {
   }
 
   function imageUrl(imagePath: string) {
-    return `${API_BASE_URL}${imagePath}?t=${Date.now()}`;
+    return `${API_BASE_URL}${imagePath}`;
   }
 
   return (

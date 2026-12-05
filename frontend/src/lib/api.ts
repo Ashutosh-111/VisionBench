@@ -84,3 +84,56 @@ export async function getScenes(): Promise<WarehouseScene[]> {
   const result = await response.json();
   return result.scenes;
 }
+
+export type EvaluationQuestionResult = {
+  question_id: string;
+  category: string;
+  ground_truth: string | number | boolean;
+  model_answer: string | number | boolean | null;
+  status: "correct" | "incorrect" | "unmatched" | "missing";
+};
+
+export type CategoryAccuracy = {
+  total: number;
+  correct: number;
+  incorrect: number;
+  unmatched: number;
+  missing: number;
+  accuracy_percent: number;
+};
+
+export type EvaluationReport = {
+  scene_id: string;
+  provider: string;
+  model: string;
+  overall: {
+    total_questions: number;
+    correct: number;
+    incorrect: number;
+    unmatched: number;
+    missing: number;
+    accuracy_percent: number;
+  };
+  category_accuracy: Record<string, CategoryAccuracy>;
+  question_results: EvaluationQuestionResult[];
+  latency_ms: number;
+};
+
+export async function getEvaluation(
+  sceneId: string
+): Promise<EvaluationReport> {
+  const response = await fetch(
+    `${API_BASE_URL}/api/v1/evaluations/${sceneId}/score`,
+    { cache: "no-store" }
+  );
+
+  if (!response.ok) {
+    const error = await response.json().catch(() => null);
+
+    throw new Error(
+      error?.detail || `Unable to load evaluation (${response.status})`
+    );
+  }
+
+  return response.json();
+}
